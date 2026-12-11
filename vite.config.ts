@@ -22,4 +22,8 @@ export default defineConfig({
       ? { spa: { enabled: true, prerender: { outputPath: "/index.html", crawlLinks: false } } }
       : {}),
   },
+  // Android builds target older WebViews (Chrome 79+, Android 7+) so older phones run the app.
+  ...(capacitorBuild
+    ? { vite: { build: { target: ["es2019", "chrome79"], cssTarget: ["chrome79"] } } }
+    : {}),
 });
