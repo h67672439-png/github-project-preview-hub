@@ -176,8 +176,6 @@ export default function QuranTajweedPlayer() {
       </div>
 
       <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-        <p className="font-serif text-center text-muted-foreground text-lg">{tr("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ")}</p>
-
         {/* seek bar */}
         <div className="space-y-2">
           <input type="range" min={0} max={duration || 1} value={duration ? currentTime : 0} step="any" disabled={!duration}

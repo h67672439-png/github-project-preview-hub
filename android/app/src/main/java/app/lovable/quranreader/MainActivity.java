@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.activity.OnBackPressedCallback;
 
 /**
  * Shows the same startup artwork as the web app (portrait art with its own dot ring spinning)
@@ -38,6 +39,19 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RecitationAssetsPlugin.class);
         super.onCreate(savedInstanceState);
         preserveWebColors();
+        // Phone back button returns to the previous page; it closes the app only from the first page.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+                if (wv != null && wv.canGoBack()) {
+                    wv.goBack();
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
         startedAt = System.currentTimeMillis();
 
         startupOverlay = new FrameLayout(this);

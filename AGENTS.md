@@ -55,3 +55,4 @@ use the editor.
 - Android releases use an AAB with a fast-follow Play Asset Delivery recitations pack; prepare it after the static build and before Capacitor sync so audio is not duplicated in the base download. Web assets stay unchanged. Re-query pack locations on each launch because Play can relocate packs.
 
 - Android builds compile JS/CSS for older WebViews (Chrome 79+, minSdk 24 = Android 7), so older phones can run the APK.
+- The phone back button goes back through WebView history and exits the app only when there is no previous page (MainActivity callback).
