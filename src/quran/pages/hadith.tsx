@@ -1,3 +1,4 @@
+import { NoteButton, ShareImageButton } from "@/quran/components/personal-actions";
 import { useLanguage } from "@/quran/components/language-provider";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "@/quran/wouter-shim";
@@ -20,7 +21,7 @@ async function openHadithCache(): Promise<Cache | null> {
 }
 
 /** Loads one hadith book. Saving a copy for offline use is best-effort and never blocks reading. */
-async function loadHadithBook(url: string): Promise<any> {
+export async function loadHadithBook(url: string): Promise<any> {
   const cache = await openHadithCache();
   if (cache) {
     try {
@@ -376,6 +377,8 @@ export function HadithReader() {
                   <Download className="w-4 h-4" />
                    <span className="hidden sm:inline">{tr("تحميل")}</span>
                 </button>
+                <NoteButton noteKey={`hadith:${book.id}:${h.hadithnumber}`} title={`${tr(book.name)} ${h.hadithnumber}`} />
+                <ShareImageButton text={h.text} source={`${tr(book.name)} — ${tr("الحديث رقم")} ${h.hadithnumber}`} />
                 <button
                   onClick={() => toggleHadithFavorite(h.hadithnumber)}
                    className={`inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-full transition-colors font-sans text-xs ${isFavorite ? "text-accent bg-accent/10" : "text-muted-foreground hover:text-accent hover:bg-accent/10"}`}

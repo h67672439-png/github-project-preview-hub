@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { getReading, type ReadingPosition } from "@/quran/lib/personal-store";
 import { useLanguage } from "@/quran/components/language-provider";
 import { Link } from "@/quran/wouter-shim";
 import { ChevronRight, ChevronLeft } from "lucide-react";
@@ -7,6 +9,9 @@ import { Skeleton } from "@/quran/components/ui/skeleton";
 export default function QuranWritten() {
   const { t: tr, dir: uiDir, language, locale } = useLanguage();
   const { surahs, loading, error } = useSurahList();
+  const [last, setLast] = useState<ReadingPosition | null>(null);
+  useEffect(() => { setLast(getReading()); }, []);
+  const lastSurah = last ? surahs.find((s) => s.number === last.surah) : undefined;
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-10" dir={uiDir}>
@@ -19,6 +24,13 @@ export default function QuranWritten() {
           <p className="text-muted-foreground text-sm font-sans">{tr("اختر سورة للقراءة")}</p>
         </div>
       </div>
+      {last && lastSurah && (
+        <Link href={`/quran-written/${last.surah}?ayah=${last.ayah}`} data-testid="link-continue-reading"
+          className="flex items-center justify-between gap-3 rounded-xl bg-primary px-4 py-3 text-primary-foreground">
+          <span className="font-sans text-sm font-semibold">{tr("متابعة القراءة من حيث توقفت")}</span>
+          <span className="font-serif text-lg">{language === "en" ? lastSurah.englishName : lastSurah.name} · {tr("الآية")} {last.ayah}</span>
+        </Link>
+      )}
       {error && (
         <div className="p-4 bg-red-50 text-red-700 rounded-xl text-center font-sans text-sm">
           {tr("تعذّر تحميل قائمة السور. يرجى المحاولة لاحقاً.")}</div>

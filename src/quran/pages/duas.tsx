@@ -7,7 +7,7 @@ import { FavoriteButton } from "@/quran/components/FavoriteButton";
 interface Dua { id: number; title: string; text: string; source?: string; }
 interface Category { label: string; duas: Dua[]; }
 
-const categories: Category[] = [
+export const categories: Category[] = [
   {
     label: "أدعية القرآن الكريم",
     duas: [
@@ -133,7 +133,7 @@ const categories: Category[] = [
 ];
 
 // أدعية متنوعة: كل دعاء في بطاقة مستقلة خاصة به
-const standaloneDuas: Dua[] = [
+export const standaloneDuas: Dua[] = [
   { id: 260, title: "دعاء السفر", text: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى", source: "مسلم" },
   { id: 261, title: "دعاء الاستخارة (مختصر)", text: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ", source: "البخاري" },
   { id: 262, title: "دعاء المريض", text: "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ", source: "أبو داود والترمذي — سبع مرات" },

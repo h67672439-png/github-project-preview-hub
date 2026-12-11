@@ -14,7 +14,7 @@ interface CategoryData {
   items: AdhkarItem[];
 }
 
-const adhkarData: Record<string, CategoryData> = {
+export const adhkarData: Record<string, CategoryData> = {
   morning: {
     title: "أذكار الصباح",
     items: [

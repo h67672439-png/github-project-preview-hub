@@ -2,6 +2,7 @@ import { useLanguage } from "@/quran/components/language-provider";
 import { useState, useEffect } from "react";
 import { Link } from "@/quran/wouter-shim";
 import { ChevronRight } from "lucide-react";
+import { updatePrayerWidget } from "@/quran/lib/prayer-widget";
 import { getDeviceCoordinates } from "@/quran/lib/device-location";
 
 interface PrayerTimes {
@@ -102,6 +103,7 @@ function PrayerTimesContent() {
         const cleaned: Partial<PrayerTimes> = {};
         for (const key of prayerOrder) cleaned[key] = t[key].substring(0, 5);
         if (active) setTimes(cleaned as PrayerTimes);
+        updatePrayerWidget(cleaned as Record<string, string>);
 
         try {
           const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json&accept-language=${language}`);

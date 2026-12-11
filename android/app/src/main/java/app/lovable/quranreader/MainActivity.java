@@ -37,6 +37,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         registerPlugin(RecitationAssetsPlugin.class);
+        registerPlugin(PrayerWidgetPlugin.class);
         super.onCreate(savedInstanceState);
         preserveWebColors();
         // Phone back button returns to the previous page; it closes the app only from the first page.

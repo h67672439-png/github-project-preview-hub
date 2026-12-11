@@ -56,3 +56,8 @@ use the editor.
 
 - Android builds compile JS/CSS for older WebViews (Chrome 79+, minSdk 24 = Android 7), so older phones can run the APK.
 - The phone back button goes back through WebView history and exits the app only when there is no previous page (MainActivity callback).
+- Personal data (listening/reading position, notes, memorization plan, stats) stays in localStorage via `src/quran/lib/personal-store.ts`; memorization rules are pure functions in `src/quran/lib/hifz.ts` with tests, so nothing personal leaves the phone.
+- The murattal player's resume, speed, sleep timer and A–B/repeat-count features hang off the existing exact-seek `seekTo`, so resumed and looped positions stay frame-accurate.
+- Unified search matches and highlights via `normalizeWithMap` in `quran-search.ts`, so diacritic-free queries highlight the original diacritized words.
+- Share-as-image draws on a canvas and uses @capacitor/share + filesystem on native (WebView has no Web Share for files).
+- The Android home-screen widget reads prayer times the prayer page pushes through the `PrayerWidget` plugin (SharedPreferences) and re-schedules itself after each prayer.

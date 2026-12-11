@@ -1,3 +1,5 @@
+import { NoteButton, ShareImageButton } from "@/quran/components/personal-actions";
+import { bumpStats, getReading, saveReading } from "@/quran/lib/personal-store";
 import { useLanguage } from "@/quran/components/language-provider";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useSearch } from "@/quran/wouter-shim";
@@ -305,6 +307,12 @@ export default function QuranWrittenReader() {
     setPlayingAyah(n); setPaused(false); setAudioError(false);
     a.play().catch(() => { setAudioError(true); curRef.current = null; setPlayingAyah(null); });
   };
+  useEffect(() => { if (menuAyah) saveReading({ surah: number, ayah: menuAyah, savedAt: Date.now() }); }, [menuAyah, number]);
+  useEffect(() => {
+    const prev = getReading();
+    if (!prev || prev.surah !== number) saveReading({ surah: number, ayah: targetAyah > 0 ? targetAyah : 1, savedAt: Date.now() });
+    bumpStats({ readSessions: 1 });
+  }, [number]);
   const start = (n: number, mode: PlayMode) => { modeRef.current = mode; setMenuAyah(null); playAyah(n); };
   const stopAll = () => { curRef.current = null; stopAudio(); };
 
@@ -395,6 +403,10 @@ export default function QuranWrittenReader() {
         <div className="fixed inset-x-0 top-0 bottom-[var(--ad-banner-height,0px)] z-50 bg-black/30 flex items-end justify-center" onClick={() => setMenuAyah(null)}>
           <div className="w-full max-w-md bg-card rounded-t-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-2" onClick={(e) => e.stopPropagation()}>
             <p className="text-center font-serif text-primary text-lg mb-2">{tr("الآية")} {(menuAyah).toLocaleString(locale)}</p>
+            <div className="flex justify-center gap-2 pb-1">
+              <NoteButton noteKey={`ayah:${number}:${menuAyah}`} title={`${surah ? surah.name : ""} ${menuAyah}`} className="border border-border" />
+              <ShareImageButton text={surah?.ayahs.find((x) => x.numberInSurah === menuAyah)?.text ?? ""} source={`${surah ? surah.name : ""} — ${tr("الآية")} ${menuAyah}`} className="border border-border" />
+            </div>
             {([
               ["ayah", Play, "الاستماع للآية"],
               ["surah", ListMusic, "الاستماع للسورة من هذه الآية"],

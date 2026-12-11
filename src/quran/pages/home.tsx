@@ -30,6 +30,12 @@ const homeButtons = [
     testid: "link-quran-tajweed",
   },
   {
+    href: "/hifz",
+    image: "hifz-new",
+    label: "خطة الحفظ والمراجعة",
+    testid: "link-hifz",
+  },
+  {
     href: "/asma-husna",
     image: "asma",
     label: "أسماء الله الحسنى",
@@ -81,7 +87,7 @@ const homeButtons = [
 
 export default function Home() {
   const { language, dir, t } = useLanguage();
-  const icons = [HelpCircle, Headphones, Headphones, Sparkles, BookOpen, BookOpen, Clock, Compass, Heart, Heart, Sparkles];
+  const icons = [HelpCircle, Headphones, Headphones, BookOpen, Sparkles, BookOpen, BookOpen, Clock, Compass, Heart, Heart, Sparkles];
   return (
     <main
       className="quran-home-screen"

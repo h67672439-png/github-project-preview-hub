@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AsmaHusnaRouteImport } from './routes/asma-husna'
 import { Route as DuasRouteImport } from './routes/duas'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as HifzRouteImport } from './routes/hifz'
 import { Route as IlluminatedBookRouteImport } from './routes/illuminated-book'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PrayerTimesRouteImport } from './routes/prayer-times'
@@ -59,6 +60,11 @@ const DuasRoute = DuasRouteImport.update({
 const FavoritesRoute = FavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HifzRoute = HifzRouteImport.update({
+  id: '/hifz',
+  path: '/hifz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IlluminatedBookRoute = IlluminatedBookRouteImport.update({
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/asma-husna': typeof AsmaHusnaRoute
   '/duas': typeof DuasRoute
   '/favorites': typeof FavoritesRoute
+  '/hifz': typeof HifzRoute
   '/illuminated-book': typeof IlluminatedBookRoute
   '/notifications': typeof NotificationsRoute
   '/prayer-times': typeof PrayerTimesRoute
@@ -236,6 +243,7 @@ export interface FileRoutesByTo {
   '/asma-husna': typeof AsmaHusnaRoute
   '/duas': typeof DuasRoute
   '/favorites': typeof FavoritesRoute
+  '/hifz': typeof HifzRoute
   '/illuminated-book': typeof IlluminatedBookRoute
   '/notifications': typeof NotificationsRoute
   '/prayer-times': typeof PrayerTimesRoute
@@ -270,6 +278,7 @@ export interface FileRoutesById {
   '/asma-husna': typeof AsmaHusnaRoute
   '/duas': typeof DuasRoute
   '/favorites': typeof FavoritesRoute
+  '/hifz': typeof HifzRoute
   '/illuminated-book': typeof IlluminatedBookRoute
   '/notifications': typeof NotificationsRoute
   '/prayer-times': typeof PrayerTimesRoute
@@ -305,6 +314,7 @@ export interface FileRouteTypes {
     | '/asma-husna'
     | '/duas'
     | '/favorites'
+    | '/hifz'
     | '/illuminated-book'
     | '/notifications'
     | '/prayer-times'
@@ -338,6 +348,7 @@ export interface FileRouteTypes {
     | '/asma-husna'
     | '/duas'
     | '/favorites'
+    | '/hifz'
     | '/illuminated-book'
     | '/notifications'
     | '/prayer-times'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '/asma-husna'
     | '/duas'
     | '/favorites'
+    | '/hifz'
     | '/illuminated-book'
     | '/notifications'
     | '/prayer-times'
@@ -405,6 +417,7 @@ export interface RootRouteChildren {
   AsmaHusnaRoute: typeof AsmaHusnaRoute
   DuasRoute: typeof DuasRoute
   FavoritesRoute: typeof FavoritesRoute
+  HifzRoute: typeof HifzRoute
   IlluminatedBookRoute: typeof IlluminatedBookRoute
   NotificationsRoute: typeof NotificationsRoute
   PrayerTimesRoute: typeof PrayerTimesRoute
@@ -462,6 +475,13 @@ declare module '@tanstack/react-router' {
       path: '/favorites'
       fullPath: '/favorites'
       preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hifz': {
+      id: '/hifz'
+      path: '/hifz'
+      fullPath: '/hifz'
+      preLoaderRoute: typeof HifzRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/illuminated-book': {
@@ -661,6 +681,7 @@ const rootRouteChildren: RootRouteChildren = {
   AsmaHusnaRoute: AsmaHusnaRoute,
   DuasRoute: DuasRoute,
   FavoritesRoute: FavoritesRoute,
+  HifzRoute: HifzRoute,
   IlluminatedBookRoute: IlluminatedBookRoute,
   NotificationsRoute: NotificationsRoute,
   PrayerTimesRoute: PrayerTimesRoute,

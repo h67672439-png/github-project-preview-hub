@@ -1,5 +1,8 @@
 # Tasks
 
+- [x] Resume listening/reading, sleep timer, speed, repeat count/segment, memorization page (6th home button), unified search with highlight, notes, share as image, local stats, prayer widget.
+- [ ] Check the home-screen widget, image sharing and lock-screen controls on a real Android phone — needs the rebuilt app.
+
 - [x] Keep Android in the app's light colors with fixed 100% WebView text scaling; request native location for Qibla/prayer times and notifications on the reminders screen, with regression tests.
 - [ ] Verify the two native permission prompts and unchanged appearance on a physical Android device — requires installing the rebuilt app on the user's phone.
 - [x] Separate native murattal files into a Google Play fast-follow asset pack and add a bilingual preparation progress dialog; preserve web playback.
