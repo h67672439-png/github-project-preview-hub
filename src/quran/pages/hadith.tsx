@@ -4,6 +4,11 @@ import { Link, useLocation } from "@/quran/wouter-shim";
 import { ChevronRight, ChevronLeft, BookOpen, Download, Check, Heart, Star } from "lucide-react";
 import { Skeleton } from "@/quran/components/ui/skeleton";
 import { Capacitor } from "@capacitor/core";
+import {
+  HADITH_OFFLINE_LIMIT,
+  readHadithList,
+  type HadithEntry,
+} from "@/quran/lib/hadith-list";
 
 const HADITH_CACHE = "quran-hadith-v1";
 /** Inside the Android app the hadith books ship with the app, so they are read straight from it. */
@@ -32,11 +37,6 @@ async function loadHadithBook(url: string): Promise<any> {
     try { await cache.put(url, response.clone()); } catch { /* storage full or unavailable */ }
   }
   return response.json();
-}
-
-interface HadithEntry {
-  hadithnumber: number;
-  text: string;
 }
 
 interface BookMeta {
@@ -161,11 +161,7 @@ export function HadithFavorites() {
         const neededBooks = BOOKS.filter((book) => keys.some((key) => key.startsWith(`${book.id}:`)));
         const results = await Promise.all(neededBooks.map(async (book) => {
           const data = await loadHadithBook(`/data/hadith/${language === "en" ? book.apiKey.replace("ara-", "eng-") : book.apiKey}.json`);
-          return (data.hadiths ?? data.hadith ?? []).map((hadith: any) => ({
-            hadithnumber: hadith.hadithnumber,
-            text: hadith.text ?? hadith.arab ?? "",
-            book,
-          }));
+          return readHadithList(data).map((hadith) => ({ ...hadith, book }));
         }));
         if (active) {
           setItems(results.flat().filter((item) => favoriteKeys[`${item.book.id}:${item.hadithnumber}`]));
@@ -269,10 +265,7 @@ export function HadithReader() {
     setSavedOffline(booksAreBundled());
     loadHadithBook(hadithUrl)
       .then((data) => {
-        const list: HadithEntry[] = (data.hadiths ?? data.hadith ?? [])
-          .slice(0, 300)
-          .map((h: any) => ({ hadithnumber: h.hadithnumber, text: h.text ?? h.arab ?? "" }));
-        setHadiths(list);
+        setHadiths(readHadithList(data).slice(0, HADITH_OFFLINE_LIMIT));
         setLoading(false);
       })
       .catch(() => { setError(true); setLoading(false); });
